@@ -41,8 +41,8 @@ wrangler pages deploy build/web --project-name=saygrove --branch=main
 ### Method C: Cloudflare Storage & Distribution (CLI)
 ```bash
 # Deploy Flutter Web to Cloudflare Pages
-wrangler pages project create saygrove-web --production-branch=main
-wrangler pages deploy build/web --project-name=saygrove-web
+wrangler pages project create saygrove --production-branch=main
+wrangler pages deploy build/web --project-name=saygrove
 
 # Distribute release APK binary via Cloudflare R2
 wrangler r2 object put shared-app-storage/releases/saygrove-latest.apk --file=./build/app/outputs/flutter-apk/app-release.apk
@@ -54,7 +54,7 @@ wrangler r2 object put shared-app-storage/releases/saygrove-latest.apk --file=./
 
 ### Verification Command
 ```bash
-curl -I https://saygrove-web.pages.dev/
+curl -I https://saygrove.pages.dev/
 ```
 Expected HTTP Response: `200 OK`
 
@@ -64,7 +64,7 @@ Expected HTTP Response: `200 OK`
 
 ### Step 1: Rollback Cloudflare Pages Deployment
 ```bash
-wrangler pages deployment list --project-name=saygrove-web
+wrangler pages deployment list --project-name=saygrove
 ```
 
 ---
